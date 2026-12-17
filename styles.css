@@ -331,8 +331,28 @@ figcaption {
 }
 
 .simulation-table {
-  min-width: 1460px;
-  font-size: 0.74rem;
+  min-width: 1020px;
+  font-size: 0.78rem;
+}
+
+.simulation-table th,
+.simulation-table td {
+  padding: 7px 5px;
+}
+
+.simulation-table caption {
+  max-width: min(100%, calc(100vw - 48px));
+}
+
+.simulation-table tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: #fff;
+}
+
+.simulation-table .ours-row > th:first-child {
+  background-color: #f2f2f2;
 }
 
 .real-table {

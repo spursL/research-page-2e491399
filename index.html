@@ -6,7 +6,7 @@
     <meta name="description" content="Anonymous supplementary webpage for CAST: Explicitly Learning Long-Horizon Manipulation via Coupled Alignment of Subtasks with Action Trajectories.">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <title>CAST: Explicitly Learning Long-Horizon Manipulation via Coupled Alignment of Subtasks with Action Trajectories</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=87ccfe6b">
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -119,42 +119,47 @@
           Simulation results are averaged over three evaluations of 50 trials per task. Each real-world task is evaluated over 30 trials.
         </p>
 
-        <h3 class="subsection-title">Simulation results on LIBERO-LONG</h3>
+        <h3 class="subsection-title" id="libero-results">Simulation results on LIBERO-LONG</h3>
         <div class="table-wrap">
           <table class="results-table simulation-table">
-            <caption><strong>Table 1.</strong> Performance on LIBERO-LONG. Success rates (%) are reported across ten tasks.</caption>
+            <caption>
+              <strong>Table 1. Performance on LIBERO-LONG.</strong> Success rates (%) across ten tasks.
+              ✓ indicates that a component is present and × indicates that it is absent.
+              <sup>†</sup> Results reproduced using the official code and checkpoints.
+              <strong>Bold</strong> indicates the highest success rate in each column, including ties.
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Method</th>
                 <th scope="col">Subtask<br>Guidance</th>
                 <th scope="col">Action<br>Prior</th>
-                <th scope="col">Avg.</th>
-                <th scope="col">Soup + box<br>in basket</th>
-                <th scope="col">Box + butter<br>in basket</th>
-                <th scope="col">Stove +<br>pot</th>
-                <th scope="col">Bowl in<br>drawer</th>
-                <th scope="col">Mugs on<br>plates</th>
-                <th scope="col">Book in<br>caddy</th>
-                <th scope="col">Mug +<br>pudding</th>
-                <th scope="col">Soup + sauce<br>in basket</th>
-                <th scope="col">Both pots<br>on stove</th>
-                <th scope="col">Mug in<br>microwave</th>
+                <th scope="col">Avg. SR</th>
+                <th scope="col">Put soup<br>and box<br>in basket</th>
+                <th scope="col">Put box<br>and butter<br>in basket</th>
+                <th scope="col">Turn on<br>stove and<br>put pot</th>
+                <th scope="col">Put bowl<br>in drawer<br>and close</th>
+                <th scope="col">Put mugs<br>on left<br>and right<br>plates</th>
+                <th scope="col">Pick book<br>and place<br>it in back</th>
+                <th scope="col">Put mug<br>on plate,<br>pudding<br>right</th>
+                <th scope="col">Put soup<br>and sauce<br>in basket</th>
+                <th scope="col">Put both<br>pots on<br>stove</th>
+                <th scope="col">Put mug<br>in<br>microwave<br>and close</th>
               </tr>
             </thead>
             <tbody>
               <tr><th scope="row">CoT-VLA</th><td>×</td><td>×</td><td>69.0</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
               <tr><th scope="row">Seer (scratch)</th><td>×</td><td>×</td><td>78.7</td><td>80.0</td><td>90.0</td><td>91.7</td><td>81.7</td><td>85.0</td><td>65.0</td><td>86.7</td><td>88.3</td><td>51.7</td><td>66.7</td></tr>
-              <tr><th scope="row">Seer</th><td>×</td><td>×</td><td>87.7</td><td>91.7</td><td>90.0</td><td>98.3</td><td>100</td><td>91.7</td><td>93.3</td><td>85.0</td><td>88.3</td><td>61.7</td><td>71.7</td></tr>
-              <tr><th scope="row">MemoryVLA</th><td>×</td><td>×</td><td>93.4</td><td>92.0</td><td>96.0</td><td>96.0</td><td>100</td><td>100</td><td>100</td><td>96.0</td><td>96.0</td><td>62.0</td><td>96.0</td></tr>
-              <tr><th scope="row">Video Policy</th><td>×</td><td>×</td><td>94.0</td><td>100</td><td>100</td><td>100</td><td>98.0</td><td>94.0</td><td>96.0</td><td>88.0</td><td>96.0</td><td>80.0</td><td>86.0</td></tr>
-              <tr class="group-start"><th scope="row">π<sub>0</sub></th><td>✓</td><td>×</td><td>85.2</td><td>96.7</td><td>100</td><td>88.0</td><td>78.0</td><td>76.0</td><td>82.0</td><td>73.7</td><td>96.0</td><td>66.0</td><td>96.0</td></tr>
-              <tr><th scope="row">OpenVLA-OFT</th><td>✓</td><td>×</td><td>94.0</td><td>90.0</td><td>98.0</td><td>98.0</td><td>98.0</td><td>96.0</td><td>100</td><td>92.0</td><td>100</td><td>72.0</td><td>96.0</td></tr>
-              <tr><th scope="row">QwenGr00t</th><td>✓</td><td>×</td><td>90.8</td><td>88.0</td><td>94.0</td><td>100</td><td>98.0</td><td>96.0</td><td>100</td><td>68.0</td><td>100</td><td>66.0</td><td>98.0</td></tr>
-              <tr><th scope="row">π<sub>0.5</sub></th><td>✓</td><td>×</td><td>92.6</td><td>100</td><td>96.0</td><td>98.0</td><td>96.0</td><td>96.0</td><td>100</td><td>96.0</td><td>90.0</td><td>58.0</td><td>96.0</td></tr>
-              <tr class="group-start"><th scope="row">UniVLA</th><td>×</td><td>✓</td><td>90.0</td><td>100</td><td>92.0</td><td>94.0</td><td>98.0</td><td>86.0</td><td>100</td><td>80.0</td><td>100</td><td>70.0</td><td>82.0</td></tr>
-              <tr><th scope="row">CLaD</th><td>×</td><td>✓</td><td>94.7</td><td>100</td><td>100</td><td>98.0</td><td>94.0</td><td>91.0</td><td>100</td><td>95.0</td><td>100</td><td>82.0</td><td>87.0</td></tr>
-              <tr class="group-start"><th scope="row">w/o ARM</th><td>✓</td><td>×</td><td>93.2</td><td>96.0</td><td>98.0</td><td>100</td><td>96.0</td><td>96.0</td><td>98.0</td><td>84.0</td><td>96.0</td><td>90.0</td><td>78.0</td></tr>
-              <tr class="ours-row"><th scope="row">CAST</th><td>✓</td><td>✓</td><td><strong>95.6</strong></td><td><strong>100</strong></td><td>98.0</td><td><strong>100</strong></td><td><strong>100</strong></td><td>92.0</td><td><strong>100</strong></td><td>90.0</td><td><strong>100</strong></td><td><strong>96.0</strong></td><td>80.0</td></tr>
+              <tr><th scope="row">Seer</th><td>×</td><td>×</td><td>87.7</td><td>91.7</td><td>90.0</td><td>98.3</td><td><strong>100.0</strong></td><td>91.7</td><td>93.3</td><td>85.0</td><td>88.3</td><td>61.7</td><td>71.7</td></tr>
+              <tr><th scope="row">MemoryVLA</th><td>×</td><td>×</td><td>93.4</td><td>92.0</td><td>96.0</td><td>96.0</td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td>96.0</td><td>96.0</td><td>62.0</td><td>96.0</td></tr>
+              <tr class="group-start"><th scope="row">π<sub>0</sub></th><td>✓</td><td>×</td><td>85.2</td><td>96.7</td><td><strong>100.0</strong></td><td>88.0</td><td>78.0</td><td>76.0</td><td>82.0</td><td>73.7</td><td>96.0</td><td>66.0</td><td>96.0</td></tr>
+              <tr><th scope="row">OpenVLA-OFT</th><td>✓</td><td>×</td><td>94.0</td><td>90.0</td><td>98.0</td><td>98.0</td><td>98.0</td><td>96.0</td><td><strong>100.0</strong></td><td>92.0</td><td><strong>100.0</strong></td><td>72.0</td><td>96.0</td></tr>
+              <tr><th scope="row">QwenGR00T<sup>†</sup></th><td>✓</td><td>×</td><td>90.8</td><td>91.3</td><td>94.7</td><td>98.0</td><td>98.0</td><td>98.0</td><td>98.7</td><td>68.0</td><td>98.7</td><td>66.0</td><td><strong>96.7</strong></td></tr>
+              <tr><th scope="row">π<sub>0.5</sub><sup>†</sup></th><td>✓</td><td>×</td><td>92.6</td><td>97.3</td><td>96.0</td><td>98.0</td><td>96.7</td><td>98.7</td><td>99.3</td><td><strong>97.3</strong></td><td>90.7</td><td>58.0</td><td>94.0</td></tr>
+              <tr class="group-start"><th scope="row">UniVLA</th><td>×</td><td>✓</td><td>90.0</td><td><strong>100.0</strong></td><td>92.0</td><td>94.0</td><td>98.0</td><td>86.0</td><td><strong>100.0</strong></td><td>80.0</td><td><strong>100.0</strong></td><td>70.0</td><td>82.0</td></tr>
+              <tr><th scope="row">CLaD</th><td>×</td><td>✓</td><td>94.7</td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td>98.0</td><td>94.0</td><td>91.0</td><td><strong>100.0</strong></td><td>95.0</td><td><strong>100.0</strong></td><td>82.0</td><td>87.0</td></tr>
+              <tr><th scope="row">ACoT-VLA<sup>†</sup></th><td>×</td><td>✓</td><td>95.0</td><td>99.3</td><td>98.0</td><td>98.0</td><td>98.7</td><td>98.7</td><td>97.3</td><td>96.7</td><td>94.7</td><td>78.0</td><td>90.7</td></tr>
+              <tr class="group-start"><th scope="row">w/o ARM</th><td>✓</td><td>×</td><td>93.2</td><td>96.7</td><td>97.3</td><td><strong>100.0</strong></td><td>96.0</td><td>94.7</td><td>98.0</td><td>82.7</td><td>96.0</td><td>91.3</td><td>79.3</td></tr>
+              <tr class="ours-row"><th scope="row">CAST</th><td>✓</td><td>✓</td><td><strong>95.6</strong></td><td><strong>100.0</strong></td><td>97.3</td><td><strong>100.0</strong></td><td><strong>100.0</strong></td><td>90.7</td><td><strong>100.0</strong></td><td>89.3</td><td><strong>100.0</strong></td><td><strong>98.7</strong></td><td>80.0</td></tr>
             </tbody>
           </table>
         </div>
@@ -231,9 +236,11 @@
         </div>
 
         <h3 class="subsection-title">Real-world evaluation</h3>
-        <figure class="figure-block">
-          <img src="assets/images/figure-003.jpg" alt="Flexiv robot setup and six real-world long-horizon manipulation tasks.">
-          <figcaption><strong>Figure 3.</strong> Robot platform and six real-world long-horizon manipulation tasks.</figcaption>
+        <figure class="figure-block wide-figure" id="fig4">
+          <a href="assets/images/fig4-real-world.jpg" aria-label="View Figure 4 at full resolution">
+            <img src="assets/images/fig4-real-world.jpg" width="3276" height="725" alt="Flexiv workspace with two RealSense D435 cameras and execution sequences for Block Collection, Organize Bowls, Hanoi Tower, Desktop Organization, Dinner Setup and Load Pot.">
+          </a>
+          <figcaption><strong>Figure 4.</strong> Robot setup and six real-world manipulation tasks. The Flexiv arm uses two RealSense D435 cameras.</figcaption>
         </figure>
         <div class="table-wrap">
           <table class="results-table real-table">
@@ -407,8 +414,8 @@
           <article class="video-item"><h4>Unseen Lighting</h4><div class="video-shell"><video class="lazy-video" muted loop playsinline controls preload="none" poster="assets/posters/unseen_light.jpg"><source data-src="unseen_light.mp4" type="video/mp4"></video></div></article>
         </div>
 
-        <h3 class="subsection-title">Response to Disturbances</h3>
-        <div class="comparison-grid disturbance-grid">
+        <h3 class="subsection-title" id="disturbances">Response to Disturbances</h3>
+        <div class="comparison-grid disturbance-grid three-columns">
           <article class="video-item">
             <h4>Object Displacement</h4>
             <div class="video-shell">
@@ -426,6 +433,15 @@
               </video>
             </div>
             <p>After an object drop, CAST returns to the unfinished subtask and continues the sequence.</p>
+          </article>
+          <article class="video-item">
+            <h4>Repeated Grasping</h4>
+            <div class="video-shell">
+              <video class="lazy-video" muted loop playsinline controls preload="none" poster="assets/posters/repeated_grasping_mango.jpg">
+                <source data-src="repeated_grasping_mango.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p>Each time a person returns the mango to the table, CAST picks it up and places it back in the pot.</p>
           </article>
         </div>
       </section>

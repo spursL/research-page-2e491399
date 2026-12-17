@@ -6,7 +6,7 @@
     <meta name="description" content="Anonymous supplementary webpage for CAST: Explicitly Learning Long-Horizon Manipulation via Coupled Alignment of Subtasks with Action Trajectories.">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <title>CAST: Explicitly Learning Long-Horizon Manipulation via Coupled Alignment of Subtasks with Action Trajectories</title>
-    <link rel="stylesheet" href="styles.css?v=87ccfe6b">
+    <link rel="stylesheet" href="styles.css?v=cast-tables-1">
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -259,6 +259,45 @@
           </table>
         </div>
 
+        <div class="table-wrap compact-table-wrap" id="stage-wise-execution">
+          <table class="results-table compact-table grouped-table stage-table">
+            <caption><strong>Table 3.</strong> Stage-wise execution success rates (%) on six real-world tasks. Bold marks the best result at the final stage.</caption>
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col">Stage</th><th scope="col">π<sub>0.5</sub></th><th scope="col">ACoT-VLA</th><th scope="col">CAST</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="2">Load Pot</th><th scope="row">S1</th><td>83.3</td><td>80.0</td><td>93.3</td></tr>
+              <tr><th scope="row">S2</th><td>76.7</td><td>73.3</td><td><strong>86.7</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Desktop Organization</th><th scope="row">S1</th><td>93.3</td><td>80.0</td><td>93.3</td></tr>
+              <tr><th scope="row">S2</th><td>86.7</td><td>66.7</td><td>86.7</td></tr>
+              <tr><th scope="row">S3</th><td>73.3</td><td>60.0</td><td><strong>80.0</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Hanoi Tower</th><th scope="row">S1</th><td>76.7</td><td>83.3</td><td>86.7</td></tr>
+              <tr><th scope="row">S2</th><td>53.3</td><td>60.0</td><td>70.0</td></tr>
+              <tr><th scope="row">S3</th><td>23.3</td><td>46.7</td><td><strong>63.3</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Block Collection</th><th scope="row">S1</th><td>86.7</td><td>73.3</td><td>86.7</td></tr>
+              <tr><th scope="row">S2</th><td>76.7</td><td>73.3</td><td>80.0</td></tr>
+              <tr><th scope="row">S3</th><td>63.3</td><td>66.7</td><td><strong>76.7</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="4">Dinner Setup</th><th scope="row">S1</th><td>93.3</td><td>90.0</td><td>90.0</td></tr>
+              <tr><th scope="row">S2</th><td>76.7</td><td>70.0</td><td>73.3</td></tr>
+              <tr><th scope="row">S3</th><td>66.7</td><td>56.7</td><td>70.0</td></tr>
+              <tr><th scope="row">S4</th><td><strong>60.0</strong></td><td>46.7</td><td>50.0</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="rowgroup" rowspan="3">Organize Bowls</th><th scope="row">S1</th><td>93.3</td><td>83.3</td><td>96.7</td></tr>
+              <tr><th scope="row">S2</th><td>80.0</td><td>63.3</td><td>93.3</td></tr>
+              <tr><th scope="row">S3</th><td>80.0</td><td>56.7</td><td><strong>90.0</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="demo-grid" aria-label="Real-world task demonstrations">
           <article class="video-item">
             <h4>Load Pot</h4>
@@ -341,13 +380,31 @@
         </p>
         <div class="table-wrap compact-table-wrap">
           <table class="results-table compact-table">
-            <caption><strong>Table 3.</strong> Ablation of Subtask-Action Joint Modeling. Success rates (%) on three real-world tasks.</caption>
+            <caption><strong>Table 4.</strong> Ablation of Subtask-Action Joint Modeling. Success rates (%) on three real-world tasks.</caption>
             <thead><tr><th scope="col">Method</th><th scope="col">Desktop Org.</th><th scope="col">Hanoi Tower</th><th scope="col">Dinner Setup</th><th scope="col">Average</th></tr></thead>
             <tbody>
               <tr><th scope="row">Subtask-only</th><td>63.3</td><td>36.7</td><td>36.7</td><td>45.6</td></tr>
               <tr><th scope="row">Action-only</th><td>70.0</td><td>33.3</td><td>30.0</td><td>44.3</td></tr>
               <tr><th scope="row">Decoupled</th><td>76.7</td><td>50.0</td><td>43.3</td><td>56.7</td></tr>
               <tr class="ours-row"><th scope="row">SAJM</th><td><strong>80.0</strong></td><td><strong>63.3</strong></td><td><strong>50.0</strong></td><td><strong>64.4</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="subsection-title" id="loss-weight-sensitivity">Loss Weight Sensitivity</h3>
+        <p>
+          In SAJM, λ weights the loss on coarse action tokens. Success rates peak at λ&nbsp;=&nbsp;1 on all three tasks.
+        </p>
+        <div class="table-wrap compact-table-wrap" id="loss-weight-results">
+          <table class="results-table compact-table weight-table">
+            <caption><strong>Table 5.</strong> Task success rates (%) for different values of λ.</caption>
+            <thead>
+              <tr><th scope="col">Task</th><th scope="col">λ = 0</th><th scope="col">λ = 0.5</th><th scope="col">λ = 1</th><th scope="col">λ = 2</th><th scope="col">λ = 5</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Block Collection</th><td>56.7</td><td>66.7</td><td><strong>76.7</strong></td><td>73.3</td><td>66.7</td></tr>
+              <tr><th scope="row">Organize Bowls</th><td>60.0</td><td>83.3</td><td><strong>90.0</strong></td><td>86.7</td><td>76.7</td></tr>
+              <tr><th scope="row">Desktop Organization</th><td>63.3</td><td>76.7</td><td><strong>80.0</strong></td><td>70.0</td><td>63.3</td></tr>
             </tbody>
           </table>
         </div>
@@ -395,13 +452,13 @@
           in the scene and continues the task from updated observations.
         </p>
 
-        <h3 class="subsection-title">Visual Generalization</h3>
+        <h3 class="subsection-title" id="visual-generalization">Visual Generalization</h3>
         <div class="table-wrap compact-table-wrap">
-          <table class="results-table compact-table">
-            <caption><strong>Table 4.</strong> Real-world generalization under unseen visual conditions. Success rates (%).</caption>
+          <table class="results-table compact-table generalization-table">
+            <caption><strong>Table 6.</strong> Real-world generalization under unseen visual conditions. Success rates (%).</caption>
             <thead><tr><th scope="col">Method</th><th scope="col">Unseen Object</th><th scope="col">Unseen Background</th><th scope="col">Unseen Lighting</th></tr></thead>
             <tbody>
-              <tr><th scope="row">RDT</th><td>62.5</td><td>55.8</td><td>54.2</td></tr>
+              <tr><th scope="row">RDT</th><td>56.7</td><td>40.0</td><td>53.3</td></tr>
               <tr><th scope="row">π<sub>0.5</sub></th><td>73.3</td><td>66.7</td><td>60.0</td></tr>
               <tr class="ours-row"><th scope="row">CAST</th><td><strong>80.0</strong></td><td><strong>73.3</strong></td><td><strong>83.3</strong></td></tr>
             </tbody>
@@ -415,6 +472,40 @@
         </div>
 
         <h3 class="subsection-title" id="disturbances">Response to Disturbances</h3>
+        <p>
+          We report task success rate (SR), mean task completion time, and the mean number of extra action steps
+          relative to execution without disturbances.
+        </p>
+        <div class="table-wrap compact-table-wrap" id="closed-loop-execution">
+          <table class="results-table compact-table grouped-table disturbance-table">
+            <caption><strong>Table 7.</strong> Closed-loop execution under three real-world disturbances.</caption>
+            <thead>
+              <tr><th scope="col">Task with disturbance</th><th scope="col">Method</th><th scope="col">SR (%) ↑</th><th scope="col">Time (s) ↓</th><th scope="col">Extra steps ↓</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Organize Bowls<span>Object displacement</span></th>
+                <th scope="row">π<sub>0.5</sub></th><td>76.7</td><td>58.3</td><td>53</td>
+              </tr>
+              <tr class="ours-row"><th scope="row">CAST</th><td><strong>83.3</strong></td><td><strong>52.0</strong></td><td><strong>42</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Hanoi Tower<span>Object drop</span></th>
+                <th scope="row">π<sub>0.5</sub></th><td>13.3</td><td>89.7</td><td>116</td>
+              </tr>
+              <tr class="ours-row"><th scope="row">CAST</th><td><strong>56.7</strong></td><td><strong>68.1</strong></td><td><strong>78</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="2">Load Pot<span>Progress reversal</span></th>
+                <th scope="row">π<sub>0.5</sub></th><td>60.0</td><td>46.0</td><td>64</td>
+              </tr>
+              <tr class="ours-row"><th scope="row">CAST</th><td><strong>76.7</strong></td><td><strong>42.6</strong></td><td><strong>57</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="comparison-grid disturbance-grid three-columns">
           <article class="video-item">
             <h4>Object Displacement</h4>
